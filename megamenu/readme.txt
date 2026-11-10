@@ -3,7 +3,7 @@ Contributors: megamenu
 Tags: menu, responsive menu, mega menu, navigation, mobile menu
 Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 3.10.8
+Stable tag: 3.10.9
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -131,6 +131,11 @@ See https://www.megamenu.com for more screenshots
 5. Back end: Use the theme editor to change the appearance of your menus
 
 == Changelog ==
+
+= 3.10.10 =
+
+* Fix: Menu item settings - HTML typed into a code editor (e.g. Max Mega Menu Pro's HTML replacement) was not saved by the footer Save button, which also stayed disabled while typing
+* Fix: Saving a tab in the menu item settings no longer strips backslashes from the item's other saved settings (e.g. an HTML replacement)
 
 = 3.10.9 =
 

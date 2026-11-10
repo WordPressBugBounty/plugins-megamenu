@@ -255,6 +255,13 @@
                     $forms = getActiveSaveForms();
                 }
                 $forms.each(function() {
+                    // Code editors (CodeMirror, e.g. Pro's HTML replacement) only copy their text back to the textarea
+                    // when told to; Pro did that on a click of its own (now hidden) Save button
+                    $(this).find(".CodeMirror").each(function() {
+                        if (this.CodeMirror && typeof this.CodeMirror.save === "function") {
+                            this.CodeMirror.save();
+                        }
+                    });
                     $(this).trigger("submit");
                 });
             });
@@ -834,6 +841,21 @@
 
                     // Pro and extensions hook this after lightbox HTML is in the DOM.
                     $outerWrap.trigger("megamenu_content_loaded");
+
+                    // Typing in a code editor (CodeMirror, set up by the handlers above) changes no form field, so tell
+                    // the form, which enables the footer Save
+                    $outerWrap.find(".CodeMirror").each(function() {
+                        var cm = this.CodeMirror;
+                        if (!cm || cm.mmmChangeBound) {
+                            return;
+                        }
+                        cm.mmmChangeBound = true;
+                        var $form = $(this).closest("form");
+                        cm.on("change", function() {
+                            cm.save();
+                            $form.trigger("change");
+                        });
+                    });
                 },
                 complete: function() {
                     setMenuItemDialogLoading(false);
